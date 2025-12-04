@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calorie & Protein Tracker</title>
+    <meta name="description" content="Track your daily calorie and protein intake with our modern, easy-to-use nutrition counter app.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="app-title">
+                    <span class="icon">🍎</span>
+                    Nutrition Tracker
+                </h1>
+                <p class="app-subtitle">Track your daily calories & protein</p>
+            </div>
+            <div style="display: flex; gap: 0.5rem;">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <span class="icon" id="themeIcon">☀️</span>
+                </button>
+                <button class="mess-menu-btn" id="messMenuBtn" aria-label="Mess Menu">
+                    <span class="icon">🍽️</span>
+                </button>
+                <button class="settings-btn" id="settingsBtn" aria-label="Settings">
+                    <span class="icon">⚙️</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Daily Summary Cards -->
+        <section class="summary-section">
+            <div class="summary-card calories-card">
+                <div class="summary-header">
+                    <span class="summary-icon">🔥</span>
+                    <h2>Calories</h2>
+                </div>
+                <div class="summary-content">
+                    <div class="summary-value">
+                        <span class="current-value" id="currentCalories">0</span>
+                        <span class="separator">/</span>
+                        <span class="goal-value" id="goalCalories">2000</span>
+                    </div>
+                    <p class="summary-label">kcal</p>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill calories-progress" id="caloriesProgress"></div>
+                </div>
+                <p class="remaining-text" id="caloriesRemaining">2000 kcal remaining</p>
+            </div>
+
+            <div class="summary-card protein-card">
+                <div class="summary-header">
+                    <span class="summary-icon">💪</span>
+                    <h2>Protein</h2>
+                </div>
+                <div class="summary-content">
+                    <div class="summary-value">
+                        <span class="current-value" id="currentProtein">0</span>
+                        <span class="separator">/</span>
+                        <span class="goal-value" id="goalProtein">150</span>
+                    </div>
+                    <p class="summary-label">grams</p>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill protein-progress" id="proteinProgress"></div>
+                </div>
+                <p class="remaining-text" id="proteinRemaining">150g remaining</p>
+            </div>
+        </section>
+
+        <!-- Settings Modal -->
+        <div class="modal" id="settingsModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Daily Goals</h2>
+                    <button class="close-btn" id="closeSettings" aria-label="Close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="input-group">
+                        <label for="calorieGoalInput">Calorie Goal (kcal)</label>
+                        <input type="number" id="calorieGoalInput" min="0" step="50" value="2000">
+                    </div>
+                    <div class="input-group">
+                        <label for="proteinGoalInput">Protein Goal (g)</label>
+                        <input type="number" id="proteinGoalInput" min="0" step="5" value="150">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" id="cancelSettings">Cancel</button>
+                    <button class="btn btn-primary" id="saveSettings">Save Goals</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mess Menu Modal -->
+        <div class="modal" id="messMenuModal">
+            <div class="modal-content mess-menu-modal-content">
+                <div class="modal-header">
+                    <h2>Hostel Mess Menu</h2>
+                    <button class="close-btn" id="closeMessMenu" aria-label="Close">&times;</button>
+                </div>
+                <div class="modal-body mess-menu-body">
+                    <img src="mess-menu.jpg" alt="Weekly Mess Menu" class="mess-menu-image" id="messMenuImage">
+                    <p class="mess-menu-hint">💡 Click on the image to zoom in/out</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Food Section -->
+        <section class="add-food-section">
+            <h2 class="section-title">Add Food Entry</h2>
+            <form class="add-food-form" id="addFoodForm">
+                <div class="form-row">
+                    <div class="input-group flex-2">
+                        <label for="foodSelect">Food Item</label>
+                        <select id="foodSelect" required>
+                            <option value="">Select a food...</option>
+                        </select>
+                    </div>
+                    <div class="input-group flex-1">
+                        <label for="quantityInput">Quantity (g)</label>
+                        <input type="number" id="quantityInput" min="1" step="1" placeholder="100" required>
+                    </div>
+                    <div class="input-group flex-1 btn-group">
+                        <label>&nbsp;</label>
+                        <button type="submit" class="btn btn-primary btn-add">
+                            <span class="icon">➕</span>
+                            Add Food
+                        </button>
+                    </div>
+                </div>
+                <div class="custom-food-toggle">
+                    <button type="button" class="btn-link" id="customFoodToggle">
+                        + Add custom food
+                    </button>
+                </div>
+            </form>
+
+            <!-- Custom Food Form (Hidden by default) -->
+            <form class="custom-food-form hidden" id="customFoodForm">
+                <h3>Add Custom Food</h3>
+                <div class="form-row">
+                    <div class="input-group flex-2">
+                        <label for="customFoodName">Food Name</label>
+                        <input type="text" id="customFoodName" placeholder="e.g., Homemade Pasta" required>
+                    </div>
+                    <div class="input-group flex-1">
+                        <label for="customCalories">Calories (per 100g)</label>
+                        <input type="number" id="customCalories" min="0" step="1" placeholder="250" required>
+                    </div>
+                    <div class="input-group flex-1">
+                        <label for="customProtein">Protein (per 100g)</label>
+                        <input type="number" id="customProtein" min="0" step="0.1" placeholder="10" required>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelCustomFood">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Custom Food</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Food Log Section -->
+        <section class="food-log-section">
+            <div class="section-header">
+                <h2 class="section-title">Today's Food Log</h2>
+                <button class="btn btn-secondary btn-small" id="clearAllBtn">Clear All</button>
+            </div>
+            <div class="food-log-empty" id="emptyState">
+                <span class="empty-icon">🍽️</span>
+                <p>No food entries yet</p>
+                <p class="empty-subtitle">Start tracking by adding your first meal above</p>
+            </div>
+            <div class="food-log-list" id="foodLogList">
+                <!-- Food entries will be dynamically added here -->
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
